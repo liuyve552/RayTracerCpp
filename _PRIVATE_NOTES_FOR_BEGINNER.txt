@@ -1,0 +1,133 @@
+===========================================
+RayTracerCpp 项目说明 - 初学者指南
+===========================================
+
+【项目简介】
+
+这是一个用C++编写的光线追踪(Ray Tracing)渲染器。
+
+什么是光线追踪?
+简单来说,就是模拟光线在场景中的传播过程。程序会从摄像机发射出许多条"光线",
+这些光线碰到物体后会反射、折射,最终计算出每个像素应该显示什么颜色。
+这种方法可以生成非常逼真的图像,包括真实的反射、折射、阴影等效果。
+
+本项目可以渲染出一个包含多个球体的3D场景,有玻璃球、金属球、磨砂球等不同材质,
+最终输出一张高质量的PNG图片。
+
+【主要文件说明】
+
+src/main.cpp
+  - 程序的入口,定义了场景(有哪些球体)、摄像机位置、图像大小等
+  - 这里可以修改渲染参数,比如图像分辨率、采样数量等
+
+src/vec3.hpp
+  - 3D向量数学库,用于表示点、方向、颜色等
+
+src/ray.hpp
+  - 光线类,表示一条从某个点出发、沿某个方向传播的光线
+
+src/camera.hpp
+  - 摄像机类,负责生成光线,支持景深效果(背景虚化)
+
+src/sphere.hpp
+  - 球体类,场景中的物体都是球体
+
+src/material.hpp
+  - 材质类,包括:
+    * Lambertian: 漫反射材质(磨砂表面)
+    * Metal: 金属材质(镜面反射)
+    * Dielectric: 电介质材质(玻璃、水等透明物体)
+
+src/raytracer.cpp
+  - 核心渲染逻辑,计算光线与物体的交互,递归追踪光线
+
+stb_image_write.h
+  - 第三方库,用于将渲染结果保存为PNG图片
+  - 需要手动下载(见DOWNLOAD_STB.txt)
+
+【如何编译和运行 - 详细步骤】
+
+第一步:下载stb_image_write.h
+  1. 打开浏览器,访问:
+     https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h
+  2. 右键 -> 另存为,保存到项目根目录(D:\C++\RayTracerCpp\)
+
+  或者在项目目录下打开命令行,运行:
+  curl -o stb_image_write.h https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h
+
+第二步:安装编译工具
+  - 需要CMake(3.20或更高版本)
+  - 需要C++编译器:
+    * Visual Studio 2019或更新版本(推荐)
+    * 或者MinGW-w64
+
+第三步:编译项目
+  打开命令提示符(cmd)或PowerShell,执行:
+
+  cd D:\C++\RayTracerCpp
+  mkdir build
+  cd build
+  cmake ..
+  cmake --build . --config Release
+
+  编译成功后,会在项目根目录生成 RayTracerCpp.exe
+
+第四步:运行程序
+  cd D:\C++\RayTracerCpp
+  .\RayTracerCpp.exe
+
+  程序会开始渲染,显示进度信息。
+  渲染完成后,会在项目根目录生成 output.png 文件。
+
+【输出图像说明】
+
+默认设置下,程序会生成一张1200x800像素的图片,包含:
+- 一个大的玻璃球(中间)
+- 一个棕色的磨砂球(左边)
+- 一个银色的金属球(右边)
+- 一个灰色的地面
+- 许多随机分布的小球,材质各异
+
+渲染时间取决于你的CPU性能,通常需要30秒到2分钟。
+
+【如何提高图像质量】
+
+打开 src/main.cpp,找到这几行:
+
+const int samples_per_pixel = 100;  // 每像素采样数
+const int max_depth = 50;           // 最大光线反弹次数
+
+提高 samples_per_pixel 可以让图像更平滑、噪点更少,但渲染时间会成倍增加:
+- 10 samples: 快速预览,有明显噪点(约5秒)
+- 100 samples: 中等质量(约1-2分钟)
+- 500 samples: 高质量,几乎无噪点(约5-10分钟)
+
+【常见问题】
+
+Q: 编译时提示找不到stb_image_write.h
+A: 请确保已下载该文件并放在项目根目录
+
+Q: 渲染速度很慢
+A: 这是正常的,光线追踪是计算密集型任务。可以先降低分辨率和采样数测试。
+
+Q: 想修改场景怎么办?
+A: 编辑 src/main.cpp 中的 random_scene() 函数,可以添加、删除、修改球体。
+
+Q: 如何改变摄像机角度?
+A: 修改 main.cpp 中的 lookfrom 和 lookat 参数。
+
+【技术要点】
+
+- 使用C++20标准
+- 多线程渲染,自动利用所有CPU核心
+- 支持景深效果(defocus blur)
+- 伽马校正,确保颜色正确
+- 物理正确的光线传输
+
+【学习建议】
+
+如果你想深入理解光线追踪,推荐阅读:
+"Ray Tracing in One Weekend" by Peter Shirley
+(本项目就是基于这本书的理念实现的)
+
+祝你使用愉快!

@@ -1,0 +1,50 @@
+# Git Commands for RayTracerCpp Project
+
+## Initialize and Push to GitHub
+
+Execute these commands in order:
+
+```bash
+# Navigate to project directory
+cd D:\C++\RayTracerCpp
+
+# Initialize git repository
+git init
+
+# Add all files
+git add .
+
+# Create initial commit
+git commit -m "Initial commit: Complete RayTracerCpp implementation
+
+- Modern C++20 path tracer
+- Support for Lambertian, Metal, and Dielectric materials
+- Multi-threaded rendering
+- Camera with depth-of-field
+- Anti-aliasing and gamma correction
+- PNG output via stb_image_write
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+
+# Add remote repository
+git remote add origin https://github.com/liuyve552/RayTracerCpp
+
+# Push to GitHub (main branch)
+git branch -M main
+git push -u origin main
+```
+
+## Notes
+
+- Make sure you have downloaded stb_image_write.h before committing
+- If the repository already exists on GitHub, you may need to use `git push -f` for the first push
+- Ensure you have proper GitHub authentication configured (SSH key or personal access token)
+
+## Alternative: If repository already has content
+
+If the remote repository already has commits, you may need to pull first:
+
+```bash
+git pull origin main --allow-unrelated-histories
+git push -u origin main
+```

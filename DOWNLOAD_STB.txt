@@ -1,0 +1,13 @@
+# IMPORTANT: Download stb_image_write.h
+
+Please download the stb_image_write.h file manually:
+
+1. Visit: https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h
+2. Save the file to: D:\C++\RayTracerCpp\stb_image_write.h
+
+Or use this command:
+```bash
+curl -o stb_image_write.h https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h
+```
+
+This is a single-header library for writing PNG images, required for the project to compile.

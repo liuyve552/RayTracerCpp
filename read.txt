@@ -1,0 +1,56 @@
+You are an expert C++ graphics programmer. Create a complete, high-quality, standalone C++ project called "RayTracerCpp" (Simple Path Tracer / Ray Tracer).
+
+Project root directory: D:\C++\RayTracerCpp
+
+Requirements:
+- Use modern C++20.
+- Use CMake as build system (provide CMakeLists.txt).
+- Zero external dependencies except stb_image_write.h (single-header for PNG output, include it in project).
+- Implement a basic but beautiful path tracer following "Ray Tracing in One Weekend" series philosophy:
+  - Support spheres with Lambertian, Metal, Dielectric materials.
+  - Diffuse, reflection, refraction, Schlick approximation.
+  - Camera with depth-of-field (defocus blur).
+  - Multi-sample per pixel anti-aliasing.
+  - Gamma correction.
+  - Output high-quality PNG image (e.g., 800x600 or 1200x800, configurable).
+  - Multi-threaded rendering (std::thread or std::jthread for core utilization).
+- Clean, well-commented code following Google C++ Style Guide.
+- Include example scene (random spheres + ground + big spheres) in main.cpp.
+- Generate final image as output.png in project root.
+
+Project structure:
+RayTracerCpp/
+├── CMakeLists.txt
+├── README.md (professional: title, description, features, sample image placeholders, build instructions, usage, performance notes)
+├── LICENSE (MIT License)
+├── .gitignore
+├── stb_image_write.h (single-header library, include directly)
+├── src/
+│   ├── main.cpp (scene setup, rendering loop, image output)
+│   ├── ray.hpp
+│   ├── vec3.hpp
+│   ├── color.hpp
+│   ├── hittable.hpp / hittable_list.hpp
+│   ├── sphere.hpp
+│   ├── material.hpp (Lambertian, Metal, Dielectric)
+│   ├── camera.hpp
+│   ├── raytracer.hpp / raytracer.cpp (core trace function)
+│   └── utils.hpp (random, clamp, etc.)
+└── build/ (gitignore this)
+
+README.md must include:
+- Project title and one-sentence description
+- Key features and rendering techniques
+- Sample rendered image placeholders (describe what to expect)
+- Build instructions for Windows (CMake + Visual Studio or MinGW, no extra libs needed)
+- How to run (compile → run → get output.png)
+- Controls/parameters (image size, samples per pixel, max depth)
+- How to add new materials/scenes (code snippets)
+
+Also generate a separate private text file: D:\C++\RayTracerCpp\_PRIVATE_NOTES_FOR_BEGINNER.txt
+Content: simple Chinese explanation of what this project does, what ray tracing is in layman terms, main files purpose, how to compile and run step-by-step for absolute beginners, what the output image will look like, and tips for increasing samples to get better quality.
+
+Finally, provide exact git commands to initialize repo, add all files, commit, and push to remote:
+origin: https://github.com/liuyve552/RayTracerCpp
+
+Do not explain how to write code. Just output the complete project files and content directly.
